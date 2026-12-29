@@ -1,0 +1,19 @@
+# documentation: https://github.com/NvcLab/idwick
+# slogan: Lightweight self-hosted OIDC Identity Provider in Rust (~18 MB RAM)
+# category: auth
+# tags: identity,oidc,oauth,passkey,webauthn,authentication,sso,openid,rust,sqlite
+# logo: svgs/idwick.svg
+# port: 8080
+
+services:
+  idwick:
+    image: ghcr.io/nvclab/idwick:v0.8.0
+    environment:
+      - SERVICE_URL_IDWICK_8080
+      - OIDC_ISSUER=${SERVICE_URL_IDWICK}
+      - DATABASE_URL=sqlite:///data/idwick.db
+      - SERVE_UI=${SERVE_UI:-true}
+      - MASTER_ENCRYPTION_KEY=${SERVICE_HEX_64_IDWICK}
+      - TRUSTED_PROXIES=${TRUSTED_PROXIES:-10.0.0.0/8,172.16.0.0/12,192.168.0.0/16}
+    volumes:
+      - idwick-data:/data
